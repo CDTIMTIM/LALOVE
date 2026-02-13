@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Valentine Invitation ❤️</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 { color: #e60073; }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        .no { background: gray; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 25px;
+            animation: fall linear forwards;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: fadeOut 1.5s linear forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        .bigFlower {
+            position: absolute;
+            font-size: 180px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: fadeIn 2s ease-in-out;
+            z-index: 5;
+        }
+
+        iframe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .slideshow-frame {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 60%;
+            height: 60%;
+            transform: translate(-50%, -50%);
+            border: 10px solid #ff4d6d;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.4);
+            overflow: hidden;
+            z-index: 1;
+            background: white;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .frame-flower {
+            position: absolute;
+            font-size: 40px;
+            z-index: 2;
+        }
+
+        .frame-flower.top-left { top: 10px; left: 10px; }
+        .frame-flower.top-right { top: 10px; right: 10px; }
+        .frame-flower.bottom-left { bottom: 10px; left: 10px; }
+        .frame-flower.bottom-right { bottom: 10px; right: 10px; }
+
+        .petals-container, .effects-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .effect {
+            position: absolute;
+            font-size: 30px;
+            opacity: 1;
+            animation: effectMove linear forwards;
+        }
+
+        @keyframes effectMove {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Happy Valentine's Day Love ❤️</h1>
+    <p>Will you be my Valentine? 💕</p>
+    <button class="btn yes" onclick="sayYes()">Yes 💖</button>
+    <button class="btn no">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.querySelector(".no");
+
+// Move No button
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function sayYes() {
+    document.querySelector(".card").remove();
+
+    // 🎵 Background Music
+    const audio = document.createElement("audio");
+    audio.src = "Kahit Maputi Na Ang Buhok Ko by Rey Valera (Lyrics).mp3";
+    audio.autoplay = true;
+    audio.loop = true;
+    audio.volume = 0.5;
+    document.body.appendChild(audio);
+
+    // ❤️ Pop-up message with flower bouquet
+    const popup = document.createElement("div");
+    popup.style.position = "fixed";
+    popup.style.top = "50%";
+    popup.style.left = "50%";
+    popup.style.transform = "translate(-50%, -50%)";
+    popup.style.background = "#fff0f5";
+    popup.style.border = "5px solid #ff4d6d";
+    popup.style.borderRadius = "25px";
+    popup.style.padding = "30px";
+    popup.style.textAlign = "center";
+    popup.style.zIndex = "20";
+    popup.style.boxShadow = "0 0 30px rgba(0,0,0,0.3)";
+    popup.style.animation = "fadeIn 1s ease-in-out";
+    popup.style.transition = "opacity 1s ease, transform 1s ease";
+    popup.innerHTML = `
+        <h1 style="color:#e60073; font-size:24px;">Yehey!!! I LOVE YOU SO MUCH LALOVE 💖</h1>
+        <div style="font-size:100px; margin-top:20px;">💐</div>
+    `;
+    document.body.appendChild(popup);
+
+    // Wait 5 seconds, then fade out popup and start slideshow
+    setTimeout(() => {
+        popup.style.opacity = "0";           // Fade out
+        popup.style.transform = "translate(-50%, -50%) scale(0.8)"; // Slight shrink
+
+        // Remove popup after fade out
+        setTimeout(() => {
+            popup.remove();
+
+            // 🖼️ Slideshow Frame
+            const frame = document.createElement("div");
+            frame.className = "slideshow-frame";
+            document.body.appendChild(frame);
+
+            const images = [
+                "pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg","pic6.jpg",
+                "pic7.jpg","pic8.jpg","pic9.jpg","pic10.jpg","pic11.jpg","pic12.jpg",
+                "pic13.jpg","pic14.jpg","pic15.jpg","pic16.jpg","pic17.jpg","pic18.jpg",
+                "pic19.jpg","pic20.jpg"
+            ];
+
+            images.forEach(src => {
+                const img = document.createElement("img");
+                img.src = src;
+                img.className = "slide";
+                frame.appendChild(img);
+            });
+
+            startSlideshow();
+
+            // 🌹 Flowers inside frame
+            const positions = ["top-left","top-right","bottom-left","bottom-right"];
+            positions.forEach(pos => {
+                const flower = document.createElement("div");
+                flower.className = `frame-flower ${pos}`;
+                flower.innerHTML = "🌹";
+                frame.appendChild(flower);
+            });
+
+            // 🌸 Outside falling petals
+            startPetals();
+
+            // 🎆 Start fireworks, hearts, flowers
+            startEffects();
+
+        }, 1000); // wait 1s for fade-out transition
+    }, 5000); // initial 5s popup display
+}
+
+
+// Slideshow function
+function startSlideshow() {
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+    slides[index].style.opacity = 1;
+
+    setInterval(() => {
+        slides[index].style.opacity = 0;
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = 1;
+    }, 4000);
+}
+
+// Falling petals outside frame
+function startPetals() {
+    const petalsContainer = document.createElement("div");
+    petalsContainer.className = "petals-container";
+    document.body.appendChild(petalsContainer);
+
+    for (let i = 0; i < 30; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.left = Math.random() * window.innerWidth + "px";
+        petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+        petal.style.fontSize = (15 + Math.random() * 20) + "px";
+        petal.innerHTML = "🌸";
+        petalsContainer.appendChild(petal);
+    }
+}
+
+// Continuous fireworks, hearts, and flowers
+function startEffects() {
+    const effectsContainer = document.createElement("div");
+    effectsContainer.className = "effects-container";
+    document.body.appendChild(effectsContainer);
+
+    setInterval(() => {
+        const symbols = ["🥰", "💖", "🌹"];
+        const effect = document.createElement("div");
+        effect.className = "effect";
+        effect.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+        effect.style.left = Math.random() * window.innerWidth + "px";
+        effect.style.top = Math.random() * window.innerHeight + "px";
+        effect.style.fontSize = (20 + Math.random() * 40) + "px";
+        effect.style.animationDuration = (1 + Math.random() * 2) + "s";
+        effectsContainer.appendChild(effect);
+
+        // Remove after animation
+        setTimeout(() => effect.remove(), 2500);
+    }, 200);
+}
+
+</script>
+
+</body>
+</html>
